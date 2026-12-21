@@ -1,0 +1,9 @@
+﻿AssignmentId,PrincipalId,UserPrincipalName,DisplayName,WorkerType,EmploymentStatus,OffboardDate,ClientTenant,RoleName,AssignmentType,MfaRegistered,LastSignInDate,DirectoryScopeId
+A-1001,u-01,a.okonkwo@northstar-msp.example,Ada Okonkwo,Employee,Active,,Client-A,Global Administrator,Standing,True,2026-12-18,/
+A-1002,u-02,d.mensah@northstar-msp.example,David Mensah,Contractor,Offboarded,2026-11-10,Client-B,Global Administrator,Standing,False,2026-11-22,/
+A-1003,u-03,s.patel@northstar-msp.example,Sana Patel,Employee,Active,,Client-A,Privileged Role Administrator,Eligible,True,2026-12-20,/
+A-1004,u-04,m.okafor@northstar-msp.example,Mike Okafor,Employee,Active,,Client-C,User Administrator,Standing,False,2026-12-15,/
+A-1005,u-05,k.balogun@northstar-msp.example,Kemi Balogun,Contractor,Active,,Client-B,Exchange Administrator,Standing,True,2026-08-03,/
+A-1006,u-06,j.smith@northstar-msp.example,Jordan Smith,Employee,Active,,Client-C,Security Reader,Eligible,True,2026-12-19,/
+A-1007,u-07,t.adeyemi@northstar-msp.example,Tolu Adeyemi,Contractor,Offboarded,2026-10-01,Client-A,User Administrator,Standing,True,2026-10-14,/
+A-1008,u-08,r.chen@northstar-msp.example,Rachel Chen,Employee,Active,,Client-B,Conditional Access Administrator,Eligible,True,2026-12-20,/

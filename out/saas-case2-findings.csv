@@ -1,0 +1,5 @@
+"AccountId","Principal","AccountType","Team","Severity","Findings"
+"S-2005","l.garcia@orbit-saas.example","Human","Sales","Critical","AC-6: Privilege drift (CRM_User -> Prod_DB_Read) | CM-3: Unapproved production entitlement (no ticket)"
+"S-2006","m.bello@orbit-saas.example","Human","Engineering","Critical","AC-6: Privilege drift (Prod_Deploy_JIT -> Prod_Deploy_Standing)"
+"S-2001","e.williams@orbit-saas.example","Human","Support","Critical","AC-6: Privilege drift (Support_ReadOnly -> Prod_Admin) | CM-3: Unapproved production entitlement (no ticket)"
+"S-2004","svc-legacy-export","ServiceAccount","Analytics","Critical","AC-6: Privilege drift (Analytics_ReadOnly -> Prod_FullAccess) | AC-2: Orphaned service account with no owner | CM-3: Unapproved production entitlement (no ticket) | AC-2: Stale credential/account (>90 days inactive)"

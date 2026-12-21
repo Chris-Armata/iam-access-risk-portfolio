@@ -1,0 +1,8 @@
+﻿AccountId,Principal,AccountType,Team,ApprovedRole,ActualRole,Environment,LastUsedDate,Owner,TicketRef
+S-2001,e.williams@orbit-saas.example,Human,Support,Support_ReadOnly,Prod_Admin,Production,2026-12-19,e.williams,NONE
+S-2002,d.ibrahim@orbit-saas.example,Human,Engineering,Dev_Staging_Write,Dev_Staging_Write,Staging,2026-12-20,d.ibrahim,TICK-4012
+S-2003,svc-billing-sync,ServiceAccount,Platform,Billing_ReadWrite,Billing_ReadWrite,Production,2026-12-20,k.osei,TICK-3890
+S-2004,svc-legacy-export,ServiceAccount,Analytics,Analytics_ReadOnly,Prod_FullAccess,Production,2026-07-11,UNASSIGNED,NONE
+S-2005,l.garcia@orbit-saas.example,Human,Sales,CRM_User,Prod_DB_Read,Production,2026-11-28,l.garcia,NONE
+S-2006,m.bello@orbit-saas.example,Human,Engineering,Prod_Deploy_JIT,Prod_Deploy_Standing,Production,2026-12-18,m.bello,TICK-4105
+S-2007,t.nguyen@orbit-saas.example,Contractor,QA,QA_Sandbox_Only,QA_Sandbox_Only,Sandbox,2026-12-17,t.nguyen,TICK-4110

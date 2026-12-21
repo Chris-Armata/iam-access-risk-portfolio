@@ -1,0 +1,7 @@
+﻿EmpId,User,Dept,Permissions,MfaPhishingResistant,PimEligible,ExceptionTicket
+EMP-101,a.yusuf@paybridge.example,Finance,Invoice_Read|Ledger_View,True,N/A,NONE
+EMP-102,b.osei@paybridge.example,Finance,Vendor_Create|Payment_Approve,False,False,NONE
+EMP-103,c.nwosu@paybridge.example,Engineering,Code_Commit|Prod_Deploy_Approve,True,False,NONE
+EMP-104,d.ahmed@paybridge.example,Finance,Vendor_Create,True,N/A,NONE
+EMP-105,e.bello@paybridge.example,Finance,Payment_Approve,True,True,TICK-5021
+EMP-106,f.kalu@paybridge.example,Compliance,Audit_Log_Read|Policy_Review,True,N/A,NONE

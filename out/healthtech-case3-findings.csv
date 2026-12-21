@@ -1,0 +1,5 @@
+"RecordId","User","EventType","CurrentDept","PortalRole","Severity","Findings"
+"H-3006","t.williams@pulsehealth.example","Leaver","ClinicalOps","Clinical_EHR_Read","Critical","AC-2 / HIPAA-164.308(a)(3): Terminated user retains PHI access | AC-2(j): Access certification Overdue (Reviewer: NONE)"
+"H-3002","c.okafor@pulsehealth.example","Leaver","Support","Patient_Portal_Admin","Critical","AC-2 / HIPAA-164.308(a)(3): Terminated user retains PHI access | AC-2(j): Access certification Overdue (Reviewer: NONE)"
+"H-3001","n.adeola@pulsehealth.example","Mover","Billing","Clinical_EHR_Write","High","AC-6: Mover retained legacy PHI access after department transfer | AC-2(j): Access certification Overdue (Reviewer: NONE)"
+"H-3004","p.suleiman@pulsehealth.example","Mover","Engineering","Claims_Export_Bulk","High","AC-6: Mover retained legacy PHI access after department transfer | AC-2(j): Access certification Pending (Reviewer: j.lin)"

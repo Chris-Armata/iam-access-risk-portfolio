@@ -1,0 +1,3 @@
+"EmpId","User","Dept","Permissions","Severity","Findings"
+"EMP-103","c.nwosu@paybridge.example","Engineering","Code_Commit|Prod_Deploy_Approve","Critical","AC-5 / CM-3: Change SoD conflict (Code_Commit + Prod_Deploy_Approve) | AC-6: Standing high-risk approval right (not PIM/JIT eligible)"
+"EMP-102","b.osei@paybridge.example","Finance","Vendor_Create|Payment_Approve","Critical","AC-5: Financial SoD conflict (Vendor_Create + Payment_Approve) | IA-2: Payment approver lacks phishing-resistant MFA | AC-6: Standing high-risk approval right (not PIM/JIT eligible)"

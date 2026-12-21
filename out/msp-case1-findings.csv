@@ -1,0 +1,6 @@
+"AssignmentId","User","WorkerType","ClientTenant","RoleName","Severity","Findings"
+"A-1002","d.mensah@northstar-msp.example","Contractor","Client-B","Global Administrator","Critical","AC-2: Offboarded identity retains active role | IA-2: Privileged role missing MFA | AC-6: Permanent standing high-privilege role"
+"A-1007","t.adeyemi@northstar-msp.example","Contractor","Client-A","User Administrator","Critical","AC-2: Offboarded identity retains active role | AC-2: Dormant >60 days"
+"A-1001","a.okonkwo@northstar-msp.example","Employee","Client-A","Global Administrator","High","AC-6: Permanent standing high-privilege role"
+"A-1004","m.okafor@northstar-msp.example","Employee","Client-C","User Administrator","High","IA-2: Privileged role missing MFA"
+"A-1005","k.balogun@northstar-msp.example","Contractor","Client-B","Exchange Administrator","Medium","AC-2: Dormant >60 days"

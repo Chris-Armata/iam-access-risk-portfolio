@@ -1,0 +1,7 @@
+﻿RecordId,User,CurrentDept,HRStatus,EventType,EventDate,PortalRole,PhiAccess,CertificationStatus,Reviewer
+H-3001,n.adeola@pulsehealth.example,Billing,Active,Mover,2026-10-15,Clinical_EHR_Write,True,Overdue,NONE
+H-3002,c.okafor@pulsehealth.example,Support,Terminated,Leaver,2026-11-05,Patient_Portal_Admin,True,Overdue,NONE
+H-3003,r.martinez@pulsehealth.example,ClinicalOps,Active,Joiner,2026-12-01,Clinical_EHR_Read,True,Approved,d.hassan
+H-3004,p.suleiman@pulsehealth.example,Engineering,Active,Mover,2026-09-20,Claims_Export_Bulk,True,Pending,j.lin
+H-3005,a.mensah@pulsehealth.example,HR,Active,Joiner,2026-11-20,HR_Portal_User,False,Approved,k.bose
+H-3006,t.williams@pulsehealth.example,ClinicalOps,Terminated,Leaver,2026-12-02,Clinical_EHR_Read,True,Overdue,NONE
