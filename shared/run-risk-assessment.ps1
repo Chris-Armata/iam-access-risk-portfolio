@@ -30,9 +30,9 @@ foreach ($c in $cases) {
         continue
     }
     $rows = Import-Csv $path
-    $crit = ($rows | Where-Object { $_.Severity -eq "Critical" }).Count
-    $high = ($rows | Where-Object { $_.Severity -eq "High" }).Count
-    $med  = ($rows | Where-Object { $_.Severity -eq "Medium" }).Count
+    $crit = @($rows | Where-Object { $_.Severity -eq "Critical" }).Count
+    $high = @($rows | Where-Object { $_.Severity -eq "High" }).Count
+    $med  = @($rows | Where-Object { $_.Severity -eq "Medium" }).Count
 
     $totalCritical += $crit
     $totalHigh     += $high
@@ -76,3 +76,4 @@ $lines | Set-Content -Path $reportPath -Encoding UTF8
 Write-Host "`n=== Executive Summary ===" -ForegroundColor Cyan
 $summaryRows | Format-Table -AutoSize
 Write-Host "Saved report to: $reportPath" -ForegroundColor Green
+
