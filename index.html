@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chris Armata | Identity Access Risk Analysis Portfolio</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --crit: #f87171; --high: #fbbf24; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 2rem 1rem; line-height: 1.6; }
+    .container { max-width: 960px; margin: 0 auto; }
+    h1 { margin-bottom: 0.25rem; }
+    .subtitle { color: var(--accent); font-weight: 600; margin-top: 0; }
+    .muted { color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .card { background: var(--card); border: 1px solid #334155; border-radius: 10px; padding: 1.25rem; }
+    .stat { font-size: 2rem; font-weight: 700; margin: 0; }
+    .crit { color: var(--crit); }
+    .high { color: var(--high); }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid #334155; }
+    th { color: var(--muted); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px; background: #0ea5e922; color: var(--accent); font-size: 0.8rem; margin-right: 0.25rem; }
+    .chain { background: #0b1120; border-left: 4px solid var(--accent); padding: 1rem; border-radius: 6px; margin: 1.5rem 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Identity Access Risk Analysis Portfolio</h1>
+    <p class="subtitle">Chris Armata — Entitlement Analysis, Access Governance &amp; Remediation Assurance</p>
+    <p class="muted">Focusing on one core deliverable: <strong>Identity Access Risk Assessment &amp; Entitlement Reconciliation</strong> — connecting raw access data to HR status, ownership, and approval tickets to produce audit-ready closure evidence.</p>
+
+    <div class="chain">
+      <strong>Analytical Chain:</strong> Raw Identity &amp; Entitlement Data &rarr; HR, Ownership &amp; Approval Reconciliation &rarr; Prioritized Risk Findings (NIST SP 800-53: AC-2, AC-5, AC-6, IA-2) &rarr; Remediation Evidence &amp; Closure Validation
+    </div>
+
+    <div class="grid">
+      <div class="card"><p class="stat">15</p><p class="muted">Total Findings Flagged</p></div>
+      <div class="card"><p class="stat crit">10</p><p class="muted">Critical Findings</p></div>
+      <div class="card"><p class="stat high">4</p><p class="muted">High Findings</p></div>
+      <div class="card"><p class="stat">4</p><p class="muted">Industry Case Studies</p></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">Case Study Rollup (11–25 Employee Orgs)</h2>
+      <table>
+        <thead>
+          <tr><th>Case Study</th><th>Core Risk Problem</th><th>Findings</th><th>Key Artifacts</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>01. MSP / MSSP</strong></td>
+            <td>Delegated admin sprawl, offboarded contractors with standing Global Admin</td>
+            <td>5 (2 Crit, 2 High, 1 Med)</td>
+            <td><a href="https://github.com/Chris-Armata/iam-access-risk-portfolio/tree/main/01-msp-mssp-delegated-access">View Case</a></td>
+          </tr>
+          <tr>
+            <td><strong>02. B2B SaaS</strong></td>
+            <td>Privilege drift (Approved vs. Actual) &amp; orphaned service accounts</td>
+            <td>4 (4 Crit)</td>
+            <td><a href="https://github.com/Chris-Armata/iam-access-risk-portfolio/tree/main/02-b2b-saas-entitlement-diff">View Case</a></td>
+          </tr>
+          <tr>
+            <td><strong>03. Healthcare Tech</strong></td>
+            <td>JML drift: leavers &amp; movers retaining PHI access, overdue reviews</td>
+            <td>4 (2 Crit, 2 High)</td>
+            <td><a href="https://github.com/Chris-Armata/iam-access-risk-portfolio/tree/main/03-healthtech-jml-assurance">View Case</a></td>
+          </tr>
+          <tr>
+            <td><strong>04. Fintech (PayBridge)</strong></td>
+            <td>SoD toxic combos (Vendor_Create + Payment_Approve; Code_Commit + Prod_Deploy)</td>
+            <td>2 (2 Crit)</td>
+            <td><a href="https://github.com/Chris-Armata/iam-access-risk-portfolio/tree/main/04-fintech-paybridge-sod">View Case</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" style="margin-top:1rem;">
+      <h2 style="margin-top:0;">Reusable PowerShell Toolkit (<code>shared/</code>)</h2>
+      <p>
+        <span class="badge">export-entra-role-assignments.ps1</span> Read-only Microsoft Graph Entra ID role export (least-privilege scopes).<br/>
+        <span class="badge">reconcile-entra-with-hr.ps1</span> Joins Entra role exports with HR lifecycle rosters to flag orphaned/offboarded admins.<br/>
+        <span class="badge">run-risk-assessment.ps1</span> Master runner generating <code>out/executive-summary.md</code>.
+      </p>
+      <p><a href="https://github.com/Chris-Armata/iam-access-risk-portfolio">Browse Full GitHub Repository &rarr;</a></p>
+    </div>
+
+    <p class="muted" style="font-size:0.85rem; margin-top:2rem;">
+      <strong>Evidence Transparency:</strong> Case datasets are synthetic (demonstrating analytical reasoning and working PowerShell automation). NIST SP 800-53 controls (AC-2, AC-5, AC-6, IA-2) are used as risk anchors, not a compliance attestation.
+    </p>
+  </div>
+</body>
+</html>
