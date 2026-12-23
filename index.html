@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Christian Onuawuchi | Microsoft Entra Identity Security &amp; IT Compliance</title>
+  <title>Christian Onuawuchi | Microsoft Entra IAM Analyst</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -17,7 +17,6 @@
       --text: #334155;
       --muted: #64748b;
       --accent: #0369a1;
-      --accent-hover: #075985;
       --accent-soft: #e0f2fe;
       --green: #047857;
       --green-soft: #d1fae5;
@@ -26,7 +25,6 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
@@ -34,19 +32,10 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
+    code, .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 0.85em; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
 
-    code, .mono {
-      font-family: "JetBrains Mono", Consolas, monospace;
-      font-size: 0.85em;
-    }
-
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    /* Top Nav */
+    /* Nav */
     nav {
       background: rgba(248, 250, 252, 0.92);
       backdrop-filter: blur(8px);
@@ -63,34 +52,14 @@
       gap: 1rem;
       flex-wrap: wrap;
     }
-    .brand {
-      font-weight: 800;
-      font-size: 0.98rem;
-      color: var(--navy);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-    }
+    .brand { font-weight: 800; font-size: 0.98rem; color: var(--navy); text-decoration: none; letter-spacing: -0.02em; }
     .nav-links { display: flex; flex-wrap: wrap; gap: 1.15rem; }
-    .nav-links a {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.15s ease;
-    }
+    .nav-links a { font-size: 0.86rem; font-weight: 600; color: var(--muted); text-decoration: none; }
     .nav-links a:hover { color: var(--accent); }
 
     /* Hero */
-    header {
-      padding: 3.5rem 0 2.75rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 2.25rem;
-      align-items: center;
-    }
+    header { padding: 3.5rem 0 2.75rem; border-bottom: 1px solid var(--border); }
+    .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 2.25rem; align-items: center; }
     .eyebrow {
       display: inline-block;
       font-size: 0.76rem;
@@ -104,24 +73,16 @@
       margin-bottom: 1rem;
     }
     h1 {
-      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-size: clamp(2rem, 4vw, 2.7rem);
       font-weight: 800;
       color: var(--navy);
       line-height: 1.16;
       letter-spacing: -0.03em;
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.55rem;
     }
-    .hero-sub {
-      font-size: 1.05rem;
-      color: var(--text);
-      max-width: 650px;
-      margin-bottom: 1.15rem;
-    }
-    .hero-meta {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 1.5rem;
-    }
+    .hero-role { font-size: 1.12rem; font-weight: 700; color: var(--accent); margin-bottom: 0.85rem; }
+    .hero-sub { font-size: 1.02rem; color: var(--text); max-width: 660px; margin-bottom: 1.1rem; }
+    .hero-meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.4rem; }
     .hero-meta strong { color: var(--navy); }
     .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
     .btn {
@@ -137,23 +98,14 @@
       transition: all 0.15s ease;
     }
     .btn:hover { border-color: var(--accent); color: var(--accent); }
-    .btn-primary {
-      background: var(--navy);
-      color: #ffffff;
-      border-color: var(--navy);
-    }
+    .btn-primary { background: var(--navy); color: #ffffff; border-color: var(--navy); }
     .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
 
-    /* Headshot Slot */
-    .avatar-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-    }
+    /* Avatar */
+    .avatar-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
     .avatar {
-      width: 170px;
-      height: 170px;
+      width: 165px;
+      height: 165px;
       border-radius: 50%;
       border: 4px solid var(--surface);
       box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12);
@@ -163,99 +115,58 @@
       justify-content: center;
       overflow: hidden;
       color: var(--accent);
-      font-size: 2.5rem;
+      font-size: 2.4rem;
       font-weight: 800;
-      text-align: center;
     }
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .avatar-caption {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .avatar-caption { font-size: 0.76rem; color: var(--muted); font-weight: 500; }
 
     /* Sections */
-    section {
-      padding: 3rem 0;
-      border-bottom: 1px solid var(--border);
-    }
+    section { padding: 2.85rem 0; border-bottom: 1px solid var(--border); }
     section:last-of-type { border-bottom: none; }
-    h2 {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: -0.02em;
-      margin-bottom: 0.4rem;
-    }
-    .section-lead {
-      font-size: 0.96rem;
-      color: var(--muted);
-      margin-bottom: 1.75rem;
-      max-width: 720px;
-    }
+    h2 { font-size: 1.5rem; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; margin-bottom: 0.4rem; }
+    .section-lead { font-size: 0.96rem; color: var(--muted); margin-bottom: 1.65rem; max-width: 740px; }
 
-    /* Grid layouts */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 1.25rem;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.25rem;
-    }
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.2rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.2rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.1rem; }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.45rem;
+      padding: 1.35rem;
       display: flex;
       flex-direction: column;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
     .card-tag {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--accent);
       margin-bottom: 0.35rem;
     }
-    .card h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 0.45rem;
-    }
-    .card p { font-size: 0.92rem; color: var(--text); margin-bottom: 0.75rem; }
+    .card h3 { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.45rem; }
+    .card p { font-size: 0.9rem; color: var(--text); margin-bottom: 0.7rem; }
     .meta-box {
       background: var(--surface-alt);
       border-radius: 8px;
       padding: 0.7rem 0.85rem;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--text);
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
     }
     .meta-box strong { color: var(--navy); }
-    .card ul {
-      padding-left: 1.15rem;
-      font-size: 0.89rem;
-      color: var(--text);
-      margin-bottom: 1rem;
-    }
-    .card li { margin-bottom: 0.32rem; }
+    .card ul { padding-left: 1.15rem; font-size: 0.88rem; color: var(--text); margin-bottom: 0.9rem; }
+    .card li { margin-bottom: 0.3rem; }
     .card-footer {
       margin-top: auto;
-      padding-top: 0.85rem;
+      padding-top: 0.8rem;
       border-top: 1px solid var(--border);
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       display: flex;
       flex-direction: column;
       gap: 0.35rem;
@@ -266,24 +177,22 @@
       background: var(--green-soft);
       color: var(--green);
       font-weight: 700;
-      font-size: 0.78rem;
-      padding: 0.22rem 0.6rem;
+      font-size: 0.76rem;
+      padding: 0.2rem 0.58rem;
+      border-radius: 6px;
+    }
+    .pill-muted {
+      display: inline-block;
+      width: fit-content;
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 0.2rem 0.58rem;
       border-radius: 6px;
     }
     .card-footer a { color: var(--accent); font-weight: 600; text-decoration: none; }
     .card-footer a:hover { text-decoration: underline; }
-
-    /* Pills for skills */
-    .skills-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
-    .skill-pill {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--navy);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 0.3rem 0.65rem;
-      border-radius: 6px;
-    }
 
     /* Tables */
     .table-wrap {
@@ -293,21 +202,13 @@
       border-radius: 12px;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.89rem;
-    }
-    th, td {
-      padding: 0.85rem 1rem;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 0.82rem 0.95rem; text-align: left; border-bottom: 1px solid var(--border); }
     th {
       background: var(--surface-alt);
       color: var(--muted);
       font-weight: 700;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
@@ -316,16 +217,15 @@
     td a { color: var(--accent); font-weight: 600; text-decoration: none; }
     td a:hover { text-decoration: underline; }
 
-    /* Notice */
     .notice {
       background: var(--amber-bg);
       border: 1px solid #fde68a;
       border-left: 4px solid var(--amber-border);
       border-radius: 8px;
-      padding: 1rem 1.25rem;
-      font-size: 0.86rem;
+      padding: 0.95rem 1.2rem;
+      font-size: 0.85rem;
       color: #78350f;
-      margin-top: 1.5rem;
+      margin-top: 1.4rem;
     }
 
     footer {
@@ -341,7 +241,7 @@
     footer a { color: var(--accent); font-weight: 600; text-decoration: none; }
 
     @media (max-width: 720px) {
-      .hero-grid { grid-template-columns: 1fr; text-align: left; }
+      .hero-grid { grid-template-columns: 1fr; }
       .avatar-wrap { align-items: flex-start; order: -1; }
       .avatar { width: 130px; height: 130px; }
     }
@@ -352,173 +252,85 @@
     <div class="container nav-inner">
       <a class="brand" href="#">Christian Onuawuchi</a>
       <div class="nav-links">
-        <a href="#about">About &amp; Background</a>
-        <a href="#offers">Services</a>
-        <a href="#iam-projects">Entra IAM Lab</a>
-        <a href="#compliance-projects">Compliance Case Studies</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#iam-projects">IAM Portfolio</a>
+        <a href="#services">MSP Support</a>
+        <a href="#background">Background</a>
+        <a href="#supporting-labs">Supporting Labs</a>
         <a href="#contact">Contact</a>
       </div>
     </div>
   </nav>
 
   <div class="container">
+    <!-- HERO -->
     <header>
       <div class="hero-grid">
         <div>
-          <span class="eyebrow">Entra Identity Security &amp; IT Compliance</span>
+          <span class="eyebrow">Privileged Access &middot; Identity Governance &middot; Access Assurance</span>
           <h1>Christian Onuawuchi</h1>
+          <p class="hero-role">Microsoft Entra IAM Analyst</p>
           <p class="hero-sub">
-            B.Sc. Cybersecurity graduate (<strong>First Class Honours</strong>) specialising in
-            Microsoft Entra privileged access assessments, IT compliance, control validation,
-            and tamper-evident audit evidence for MSPs, MSSPs, and regulated organisations.
+            Early-career IAM analyst focused on the security and governance of Microsoft Entra identities and permissions.
+            I build accurate access inventories, validate privileged and delegated permissions, flag excessive or unexplained access,
+            and deliver evidence-backed findings using <strong>Microsoft Graph PowerShell</strong>.
           </p>
           <p class="hero-meta">
-            <strong>Lagos, Nigeria</strong> &middot; Remote-Ready (UTC+1 &mdash; overlaps UK, EU &amp; US East)
+            <strong>Lagos, Nigeria</strong> &middot; Remote-Ready (UTC+1 &mdash; overlaps UK, EU &amp; US East) &middot; Open to IAM Roles &amp; MSP/MSSP Subcontracting
           </p>
           <div class="actions">
-            <a class="btn btn-primary" href="#offers">Explore Service Offers</a>
-            <a class="btn" href="https://github.com/Chris-Armata?tab=repositories" target="_blank" rel="noopener">All GitHub Repositories</a>
-            <a class="btn" href="mailto:christian.onuawuchi@miva.edu.ng">Email Me</a>
+            <a class="btn btn-primary" href="#iam-projects">View IAM Case Studies</a>
+            <a class="btn" href="#services">MSP Access Assurance Support</a>
+            <a class="btn" href="mailto:christian.onuawuchi@miva.edu.ng">Contact Me</a>
           </div>
         </div>
 
         <div class="avatar-wrap">
           <div class="avatar">
-            <!-- To add your photo: save it as profile.jpg in this folder and uncomment the <img> line below -->
+            <!-- Save your headshot as profile.jpg in this folder and uncomment the line below -->
             <!-- <img src="profile.jpg" alt="Christian Onuawuchi" /> -->
             CO
           </div>
-          <span class="avatar-caption">Photo placeholder &mdash; add profile.jpg</span>
+          <span class="avatar-caption">Add profile.jpg to display photo</span>
         </div>
       </div>
     </header>
 
-    <!-- ABOUT, EDUCATION & EXPERIENCE -->
-    <section id="about">
-      <h2>About Me, Education &amp; Hands-On Training</h2>
+    <!-- CORE CAPABILITIES -->
+    <section id="capabilities">
+      <h2>Core IAM Capabilities</h2>
       <p class="section-lead">
-        I translate regulatory frameworks (NIST SP 800-53, NIST SP 800-207, HIPAA, and NDPA) into
-        verifiable technical controls, clean evidence registers, and clear remediation steps.
+        One repeatable technical engine supporting both full-time IAM roles and defined MSP/MSSP access-assurance engagements.
       </p>
-
-      <div class="grid-2">
+      <div class="grid-4">
         <div class="card">
-          <div class="card-tag">Education</div>
-          <h3>B.Sc. in Cybersecurity &mdash; First Class Honours</h3>
-          <p><strong>Miva Open University</strong>, Abuja, Nigeria (120 Credits Recorded)</p>
-          <div class="meta-box">
-            <strong>Key Coursework:</strong> Information &amp; Big Data Security (CYB 304), Systems Vulnerability (CYB 401),
-            Cyber Threat Intelligence &amp; Cyber Conflict (CYB 403), System &amp; Network Administration (CYB 307),
-            Software Defined Networking &amp; CDNs (CYB 306), Ethical Hacking &amp; Reverse Engineering (CYB 405),
-            Operating Systems (CSC 308), Introduction to Computer Networks (CYB 204).
-          </div>
+          <div class="card-tag">01 &middot; Inventory</div>
+          <h3>Identity &amp; Access Inventory</h3>
+          <p>Extract and organise users, groups, roles, applications, and permissions to establish what exists before drawing risk conclusions.</p>
         </div>
-
         <div class="card">
-          <div class="card-tag">Practical Training</div>
-          <h3>SIWES Trainee &mdash; Cybersecurity &amp; Control Operations</h3>
-          <p><strong>Fibertrain, Nigeria</strong> &middot; May &ndash; Oct 2025 (Practical training placement)</p>
-          <ul>
-            <li>Enforced identity and access governance in a simulated enterprise Active Directory environment (users, security groups, and GPOs).</li>
-            <li>Implemented departmental VLAN segmentation to enforce network isolation boundaries and reduce lateral-movement risks.</li>
-            <li>Configured, monitored, and verified endpoint protection and firewall rules under senior supervision with structured control documentation.</li>
-          </ul>
+          <div class="card-tag">02 &middot; Privileged Access</div>
+          <h3>Privileged Access Assurance</h3>
+          <p>Examine administrative roles, assignment types (permanent vs. eligible), ownership, justification, and governance controls.</p>
         </div>
-      </div>
-
-      <div class="card" style="margin-top: 1.25rem;">
-        <div class="card-tag">Core Competencies</div>
-        <div class="skills-wrap">
-          <span class="skill-pill">Microsoft Entra ID &amp; Graph PowerShell</span>
-          <span class="skill-pill">Privileged Access Reviews &amp; GDAP</span>
-          <span class="skill-pill">NIST SP 800-53 &amp; SP 800-207</span>
-          <span class="skill-pill">HIPAA &amp; NDPA Compliance</span>
-          <span class="skill-pill">SHA-256 Evidence Packaging</span>
-          <span class="skill-pill">User Access Reviews (UAR)</span>
-          <span class="skill-pill">Third-Party &amp; Multi-Tenant Risk</span>
-          <span class="skill-pill">Firewall Auditing (iptables) &amp; VLANs</span>
-          <span class="skill-pill">Linux &amp; SSH Hardening</span>
-          <span class="skill-pill">Git &amp; GitHub Pages Documentation</span>
+        <div class="card">
+          <div class="card-tag">03 &middot; Delegated Access</div>
+          <h3>Delegated &amp; Partner Access</h3>
+          <p>Review GDAP relationships, delegated roles, partner technician access, and accountability across managed customer tenants.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">04 &middot; Governance</div>
+          <h3>Risk Reporting &amp; Remediation</h3>
+          <p>Reconcile access against HR or ownership data, document risk-ranked exceptions, and track remediation closure evidence.</p>
         </div>
       </div>
     </section>
 
-    <!-- COMMERCIAL OFFERS -->
-    <section id="offers">
-      <h2>Service Offers for MSPs &amp; MSSPs</h2>
-      <p class="section-lead">
-        One repeatable technical engine &mdash; <strong>Inventory &rarr; Reconcile &rarr; Prioritise &rarr; Report &rarr; Track Remediation</strong> &mdash;
-        delivered directly or as specialist subcontracted capacity.
-      </p>
-
-      <div class="grid-3">
-        <article class="card">
-          <div class="card-tag">Offer A &middot; Direct Engagement</div>
-          <h3>Entra Privileged Access Baseline</h3>
-          <div class="meta-box">
-            <strong>Buyer:</strong> MSP/MSSP owner, Head of IT, Security Manager, Technical Director<br />
-            <strong>Problem:</strong> Needs an independent picture of internal privileged access.
-          </div>
-          <ul>
-            <li>One Entra tenant</li>
-            <li>Privileged-role inventory</li>
-            <li>Assignment &amp; ownership reconciliation</li>
-            <li>Risk-ranked findings</li>
-            <li>Remediation recommendations</li>
-          </ul>
-          <div class="card-footer">
-            <span class="pill-green">Fixed-scope assessment</span>
-            <a href="https://github.com/Chris-Armata/iam-access-risk-portfolio/tree/main/shared" target="_blank" rel="noopener">View PowerShell Toolkit &rarr;</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-tag">Offer B &middot; Partner Engagement</div>
-          <h3>MSP Delegated Access Assurance</h3>
-          <div class="meta-box">
-            <strong>Buyer:</strong> MSP owner, Microsoft practice lead, Cloud Director, MSSP delivery manager<br />
-            <strong>Problem:</strong> Needs extra capacity to examine delegated admin access across client tenants.
-          </div>
-          <ul>
-            <li>Agreed number of customer tenants</li>
-            <li>GDAP relationship inventory</li>
-            <li>Delegated-role analysis</li>
-            <li>Technician &amp; security-group accountability</li>
-            <li>Tenant-level findings &amp; consolidated report</li>
-          </ul>
-          <div class="card-footer">
-            <span class="pill-green">Per-tenant or subcontracted project</span>
-            <a href="https://github.com/Chris-Armata/iam-access-risk-portfolio/blob/main/out/executive-summary.md" target="_blank" rel="noopener">View Case 1 Findings &rarr;</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-tag">Offer C &middot; Recurring Engagement</div>
-          <h3>Entra Access Assurance Programme</h3>
-          <div class="meta-box">
-            <strong>Buyer:</strong> MSP/MSSP with ongoing managed Microsoft environments<br />
-            <strong>Problem:</strong> Wants repeatable identity-access validation instead of occasional reviews.
-          </div>
-          <ul>
-            <li>Scheduled privileged-access reviews</li>
-            <li>Changes and exceptions tracking</li>
-            <li>New customer onboarding checks</li>
-            <li>Remediation follow-up</li>
-            <li>Periodic management reporting</li>
-          </ul>
-          <div class="card-footer">
-            <span class="pill-green">Monthly or quarterly engagement</span>
-            <a href="https://github.com/Chris-Armata/iam-access-risk-portfolio/tree/main/shared" target="_blank" rel="noopener">View Repeatable Runner &rarr;</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- IAM PROJECTS -->
+    <!-- PRIMARY IAM PORTFOLIO -->
     <section id="iam-projects">
-      <h2>Project Suite 1: IAM Access Risk &amp; Entitlement Reconciliation</h2>
+      <h2>Primary Portfolio: Microsoft Entra &amp; IAM Case Studies</h2>
       <p class="section-lead">
-        Built with PowerShell 5.1 and Microsoft Graph SDK (<span class="mono">2.42.0</span>) inside
+        Built with <strong>PowerShell 5.1</strong> and <strong>Microsoft Graph SDK</strong> (<span class="mono">2.42.0</span>) inside
         <a href="https://github.com/Chris-Armata/iam-access-risk-portfolio" target="_blank" rel="noopener" style="color:var(--accent); font-weight:600;">iam-access-risk-portfolio</a>.
       </p>
 
@@ -526,99 +338,179 @@
         <table>
           <thead>
             <tr>
-              <th>Case Study / Toolkit</th>
-              <th>Focus Area</th>
-              <th>Summary of Findings</th>
-              <th>Artifact</th>
+              <th>Case Study / Artifact</th>
+              <th>Primary Focus</th>
+              <th>Findings Summary</th>
+              <th>Evidence Output</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Case 1 &ndash; MSP/MSSP Delegated Access</strong></td>
-              <td>Offer B / Offer A</td>
+              <td>Delegated roles &amp; partner accountability</td>
               <td>5 total (2 Critical, 2 High, 1 Medium)</td>
               <td><code>out/msp-case1-findings.csv</code></td>
             </tr>
             <tr>
               <td><strong>Case 2 &ndash; B2B SaaS Entitlement Diff</strong></td>
-              <td>Offer A / Offer C</td>
+              <td>Entitlement drift &amp; excessive privileges</td>
               <td>4 total (4 Critical)</td>
               <td><code>out/saas-case2-findings.csv</code></td>
             </tr>
             <tr>
               <td><strong>Case 3 &ndash; Healthtech JML Assurance</strong></td>
-              <td>Offer C</td>
+              <td>Joiner-Mover-Leaver &amp; orphaned access</td>
               <td>4 total (2 Critical, 2 High)</td>
               <td><code>out/healthtech-case3-findings.csv</code></td>
             </tr>
             <tr>
               <td><strong>Case 4 &ndash; Fintech SoD Conflicts</strong></td>
-              <td>Offer A / Offer C</td>
+              <td>Segregation of Duties (SoD) conflicts</td>
               <td>2 total (2 Critical)</td>
               <td><code>out/fintech-case4-findings.csv</code></td>
             </tr>
             <tr>
-              <td><strong>Automation Scripts</strong></td>
-              <td>All Offers</td>
-              <td>Export, HR reconciliation &amp; automated reporting</td>
+              <td><strong>PowerShell Toolkit</strong></td>
+              <td>Export, HR reconciliation &amp; risk runner</td>
+              <td>Repeatable, read-only workflow</td>
               <td><a href="https://github.com/Chris-Armata/iam-access-risk-portfolio/tree/main/shared" target="_blank" rel="noopener">shared/ scripts</a></td>
             </tr>
           </tbody>
         </table>
       </div>
 
+      <div class="grid-2" style="margin-top: 1.25rem;">
+        <div class="card">
+          <div class="card-tag">Severity Methodology</div>
+          <h3>How Findings Are Ranked</h3>
+          <ul>
+            <li><strong>Critical:</strong> Unexplained/orphaned privileged access, unrevoked leaver admin accounts, or toxic SoD conflicts enabling direct compromise.</li>
+            <li><strong>High:</strong> Excessive standing privileges, weak delegation boundaries, or missing accountability on sensitive roles.</li>
+            <li><strong>Medium:</strong> Governance or documentation gaps with lower immediate blast radius.</li>
+            <li><strong>Low:</strong> Hygiene improvements or minor policy alignment items.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-tag">Boundaries &amp; Validation</div>
+          <h3>Separating Assessment from Compliance</h3>
+          <ul>
+            <li>Findings distinguish what is proven from <strong>exported data</strong> vs. what requires <strong>live tenant checks</strong> or owner confirmation.</li>
+            <li>Assessment reports <em>recommend</em> corrective actions; remediation is marked closed only after verified change evidence.</li>
+            <li>Framework references (NIST SP 800-53, HIPAA, NDPA) serve as risk anchors, not compliance certifications.</li>
+          </ul>
+        </div>
+      </div>
+
       <div class="notice">
-        <strong>Transparency &amp; Scope Notice:</strong>
-        All case studies in both project suites are <strong>simulated / empirical portfolio demonstrations</strong> built to verify repeatable methodology and tooling&mdash;not confidential client engagements. Live engagements are executed strictly under written authorisation with client-approved exports or appropriately scoped read-only access. PIM checks depend on tenant licensing (Entra ID P2 / Governance), and NIST SP 800-53 references serve strictly as risk anchors, not compliance attestations.
+        <strong>Simulated Portfolio Disclosure:</strong> All four IAM case studies are <strong>simulated demonstrations</strong> built to verify repeatable methodology and PowerShell automation&mdash;not confidential client engagements. Live engagements require explicit written authorisation, approved exports, or appropriately scoped read-only access.
       </div>
     </section>
 
-    <!-- HEALTHCARE COMPLIANCE & RISK CASE STUDIES -->
-    <section id="compliance-projects">
-      <h2>Project Suite 2: Empirical Compliance &amp; Risk Case Studies</h2>
+    <!-- COMMERCIAL SERVICE POSITIONING -->
+    <section id="services">
+      <h2>Commercial Support: MSP &amp; MSSP Access Assurance</h2>
       <p class="section-lead">
-        Five end-to-end technical audit studies with SHA-256 tamper-evident evidence manifests, published in
-        <a href="https://github.com/Chris-Armata/network-infrastructure-risk-assessment" target="_blank" rel="noopener" style="color:var(--accent); font-weight:600;">network-infrastructure-risk-assessment</a>.
+        Specialist assessment support for Microsoft service providers that need additional capacity to review privileged roles, delegated administration, and identity controls across their own or customer environments.
       </p>
 
       <div class="grid-2">
+        <article class="card">
+          <div class="card-tag">Flagship Offer &middot; Direct or Subcontracted</div>
+          <h3>Microsoft Entra Privileged &amp; Delegated Access Review</h3>
+          <div class="meta-box">
+            <strong>Problem:</strong> Organisations and MSPs need clear visibility into who holds administrative access, what delegated permissions exist, and whether assignments are justified.
+          </div>
+          <ul>
+            <li>Privileged identity and role inventory</li>
+            <li>Delegated / GDAP access inventory (where applicable)</li>
+            <li>Ownership and HR assignment reconciliation</li>
+            <li>Evidence-backed findings and risk prioritisation</li>
+            <li>Remediation recommendations and tracking register</li>
+          </ul>
+          <div class="card-footer">
+            <span class="pill-green">Fixed-scope or per-tenant pilot</span>
+            <span>Delivery: Approved exports or scoped read-only access. Zero production changes.</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Secondary &amp; Future Path</div>
+          <h3>How Engagements Expand</h3>
+          <p><strong>Direct Baseline:</strong> Independent review of an MSP/MSSP's internal Microsoft Entra administrative environment.</p>
+          <p><strong>Partner Subcontracting:</strong> White-label review capacity across agreed customer tenants, delivered under strict written scope and confidentiality.</p>
+          <p><strong>Future Recurring Programme:</strong> Scheduled quarterly/monthly access reviews and onboarding checks&mdash;offered only after an initial baseline demonstrates value.</p>
+          <div class="card-footer">
+            <span class="pill-muted">Licensing note: PIM checks require Entra ID P2 / Governance</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BACKGROUND -->
+    <section id="background">
+      <h2>Education &amp; Practical Training</h2>
+      <div class="grid-2" style="margin-top: 1.25rem;">
         <div class="card">
-          <div class="card-tag">Vendor Offboarding &amp; Access Audit</div>
-          <h3>HHS-OIG Northeastern Hospital</h3>
-          <p>Audited firewall policies and an unrevoked contractor account (<code>vendor_maint</code>) retaining active access from <code>10.200.0.45</code>. Executed account expiration, SSH key termination, and top-of-chain firewall remediation while verifying uninterrupted clinical traffic (<code>10.200.0.50</code>) in a SHA-256 evidence manifest.</p>
+          <div class="card-tag">Education</div>
+          <h3>B.Sc. in Cybersecurity &mdash; First Class Honours</h3>
+          <p><strong>Miva Open University</strong>, Abuja, Nigeria</p>
+          <div class="meta-box">
+            <strong>Relevant Coursework:</strong> Information &amp; Big Data Security (CYB 304), Systems Vulnerability (CYB 401), Cyber Threat Intelligence (CYB 403), System &amp; Network Administration (CYB 307), Operating Systems (CSC 308), Computer Networks (CYB 204).
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-tag">Practical Training Placement</div>
+          <h3>SIWES Trainee &mdash; Cybersecurity &amp; Control Operations</h3>
+          <p><strong>Fibertrain, Nigeria</strong> &middot; May &ndash; Oct 2025</p>
+          <ul>
+            <li>Configured users, security groups, and GPOs in a simulated enterprise Active Directory environment.</li>
+            <li>Implemented departmental VLAN segmentation to reduce lateral-movement exposure.</li>
+            <li>Verified endpoint protection and firewall rules under senior supervision with structured documentation.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPORTING TECHNICAL LABS -->
+    <section id="supporting-labs">
+      <h2>Supporting Technical Labs (Secondary Repositories)</h2>
+      <p class="section-lead">
+        Additional infrastructure, network, and compliance lab work demonstrating broader technical context behind identity controls.
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-tag">Compliance &amp; Network Risk Lab</div>
+          <h3>network-infrastructure-risk-assessment</h3>
+          <p>
+            Five empirical healthcare compliance and infrastructure studies (HHS-OIG Northeastern Hospital, TransForm SSO, SLTT Hospital, Northeast Radiology, Comprehensive Neurology) covering contractor offboarding, multi-tenant isolation, firewall auditing (<code>iptables</code>), and SHA-256 hash manifests used to detect changes in evidence files.
+          </p>
+          <div class="card-footer">
+            <a href="https://github.com/Chris-Armata/network-infrastructure-risk-assessment" target="_blank" rel="noopener">View Repository on GitHub &rarr;</a>
+          </div>
         </div>
 
         <div class="card">
-          <div class="card-tag">Multi-Tenant &amp; Third-Party Governance</div>
-          <h3>TransForm Shared Service Organization</h3>
-          <p>Evaluated cross-hospital lateral-movement exposure across five facilities linked to a single external IT and SSO provider. Documented tenant isolation boundaries, third-party access constraints, and containment controls.</p>
-        </div>
-
-        <div class="card">
-          <div class="card-tag">Empirical Audit Playbook</div>
-          <h3>SLTT Hospital</h3>
-          <p>Assessed network segmentation and ransomware continuity compliance gaps, producing an executive risk register and a repeatable 21-stage empirical audit playbook substantiated by 27 SHA-256 verified artifacts.</p>
-        </div>
-
-        <div class="card">
-          <div class="card-tag">Attack Surface &amp; Compensating Controls</div>
-          <h3>Northeast Radiology &amp; Comprehensive Neurology</h3>
-          <p>Audited exposed clinical PACS/DICOM imaging services against external access risks (Northeast Radiology) and authored compensating-control governance frameworks for non-patchable legacy medical devices (Comprehensive Neurology).</p>
+          <div class="card-tag">Cloud IaC Lab</div>
+          <h3>terraform-aws-lab</h3>
+          <p>
+            Automated AWS infrastructure baseline using Terraform and LocalStack (<code>localhost:4566</code>): VPC (<code>10.0.0.0/16</code>), public subnet, Internet Gateway, route table, Security Group (HTTP/SSH), EC2 <code>t2.micro</code> with Nginx, and S3 backup bucket.
+          </p>
+          <div class="card-footer">
+            <a href="https://github.com/Chris-Armata/terraform-aws-lab" target="_blank" rel="noopener">View Repository on GitHub &rarr;</a>
+          </div>
         </div>
       </div>
     </section>
 
     <footer id="contact">
       <div>
-        <strong>Christian Onuawuchi</strong> &middot; Lagos, Nigeria (Remote-Ready, UTC+1)<br />
+        <strong>Christian Onuawuchi</strong> &middot; Microsoft Entra IAM Analyst (Lagos, Nigeria &middot; UTC+1)<br />
         <a href="mailto:christian.onuawuchi@miva.edu.ng">christian.onuawuchi@miva.edu.ng</a> &middot; +234 814 468 8571
       </div>
       <div>
-        <a href="https://github.com/Chris-Armata?tab=repositories" target="_blank" rel="noopener">GitHub</a> &middot;
-        <a href="https://chris-armata.github.io/network-infrastructure-risk-assessment/" target="_blank" rel="noopener">Compliance Portfolio</a>
+        <a href="https://github.com/Chris-Armata?tab=repositories" target="_blank" rel="noopener">GitHub Repositories</a>
       </div>
     </footer>
   </div>
 </body>
 </html>
-
