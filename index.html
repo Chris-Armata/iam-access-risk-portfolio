@@ -3,93 +3,328 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chris Armata | Identity Access Risk Analysis Portfolio</title>
+  <title>Chris Armata | Microsoft Entra Identity Security &amp; Assurance</title>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --crit: #f87171; --high: #fbbf24; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 2rem 1rem; line-height: 1.6; }
-    .container { max-width: 960px; margin: 0 auto; }
-    h1 { margin-bottom: 0.25rem; }
-    .subtitle { color: var(--accent); font-weight: 600; margin-top: 0; }
-    .muted { color: var(--muted); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
-    .card { background: var(--card); border: 1px solid #334155; border-radius: 10px; padding: 1.25rem; }
-    .stat { font-size: 2rem; font-weight: 700; margin: 0; }
-    .crit { color: var(--crit); }
-    .high { color: var(--high); }
-    table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.92rem; }
-    th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid #334155; }
-    th { color: var(--muted); }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px; background: #0ea5e922; color: var(--accent); font-size: 0.8rem; margin-right: 0.25rem; }
-    .chain { background: #0b1120; border-left: 4px solid var(--accent); padding: 1rem; border-radius: 6px; margin: 1.5rem 0; }
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #162033;
+      --border: #243247;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --ok: #34d399;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0 1.25rem 4rem;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    header {
+      padding: 3.5rem 0 2.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    h1 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); line-height: 1.18; margin-bottom: 0.9rem; }
+    .lead { color: var(--muted); max-width: 720px; font-size: 1.05rem; margin-bottom: 1.5rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #07101d; border-color: var(--accent); }
+    .engine-bar {
+      margin: 2rem 0 0;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+    .engine-steps { color: var(--accent); font-weight: 600; letter-spacing: 0.01em; }
+    section { margin-top: 3rem; }
+    h2 { font-size: 1.45rem; margin-bottom: 0.45rem; }
+    .section-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    .card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+      margin: 0.75rem 0 1rem;
+    }
+    .meta strong { color: var(--text); }
+    .card ul { padding-left: 1.15rem; font-size: 0.9rem; color: var(--text); margin-bottom: 1rem; }
+    .card li { margin-bottom: 0.3rem; }
+    .structure {
+      font-size: 0.84rem;
+      color: var(--ok);
+      font-weight: 600;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+    .proof-box {
+      margin-top: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .proof-box a { color: var(--accent); text-decoration: none; }
+    .proof-box a:hover { text-decoration: underline; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.9rem;
+    }
+    th, td { padding: 0.8rem 0.95rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-alt); color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:last-child td { border-bottom: none; }
+    .notice {
+      margin-top: 2.5rem;
+      padding: 1rem 1.25rem;
+      border-left: 3px solid var(--warn);
+      background: var(--surface);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .notice strong { color: var(--text); }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>Identity Access Risk Analysis Portfolio</h1>
-    <p class="subtitle">Chris Armata — Entitlement Analysis, Access Governance &amp; Remediation Assurance</p>
-    <p class="muted">Focusing on one core deliverable: <strong>Identity Access Risk Assessment &amp; Entitlement Reconciliation</strong> — connecting raw access data to HR status, ownership, and approval tickets to produce audit-ready closure evidence.</p>
+    <header>
+      <span class="eyebrow">Entra Identity Security &amp; Assurance</span>
+      <h1>Privileged Access &amp; GDAP Risk Assessments for MSPs and MSSPs</h1>
+      <p class="lead">
+        Evidence-based Microsoft Entra ID assessments built around a single repeatable delivery engine:
+        read-only inventory, ownership reconciliation, risk-ranked findings, and closure evidence.
+        Delivered directly to internal security teams or as white-label specialist capacity for managed client environments.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#offers">View Service Offers</a>
+        <a class="btn" href="https://github.com/Chris-Armata/iam-access-risk-portfolio" target="_blank" rel="noopener">GitHub Repo &amp; PowerShell Toolkit</a>
+        <a class="btn" href="https://github.com/Chris-Armata/iam-access-risk-portfolio/blob/main/out/executive-summary.md" target="_blank" rel="noopener">Sample Executive Summary</a>
+      </div>
+      <div class="engine-bar">
+        <span><strong>Core Methodology:</strong></span>
+        <span class="engine-steps">Inventory &rarr; Reconcile &rarr; Prioritise &rarr; Report &rarr; Track Remediation</span>
+        <span style="color:var(--muted);">Control Anchors: NIST SP 800-53 (AC-2, AC-5, AC-6, IA-2)</span>
+      </div>
+    </header>
 
-    <div class="chain">
-      <strong>Analytical Chain:</strong> Raw Identity &amp; Entitlement Data &rarr; HR, Ownership &amp; Approval Reconciliation &rarr; Prioritized Risk Findings (NIST SP 800-53: AC-2, AC-5, AC-6, IA-2) &rarr; Remediation Evidence &amp; Closure Validation
-    </div>
+    <section id="offers">
+      <h2>Service Offers &amp; Hands-On Proof</h2>
+      <p class="section-sub">Three commercial structures powered by one reusable PowerShell &amp; reconciliation toolkit.</p>
 
-    <div class="grid">
-      <div class="card"><p class="stat">15</p><p class="muted">Total Findings Flagged</p></div>
-      <div class="card"><p class="stat crit">10</p><p class="muted">Critical Findings</p></div>
-      <div class="card"><p class="stat high">4</p><p class="muted">High Findings</p></div>
-      <div class="card"><p class="stat">4</p><p class="muted">Industry Case Studies</p></div>
-    </div>
+      <div class="grid-3">
+        <!-- Offer A -->
+        <article class="card">
+          <div>
+            <div class="tag">Offer A &middot; Direct Engagement</div>
+            <h3>Entra Privileged Access Baseline</h3>
+            <div class="meta">
+              <strong>Buyer:</strong> MSP/MSSP owner, Head of IT, Security Manager, or Technical Director<br />
+              <strong>Problem:</strong> Needs an independent picture of internal privileged access.
+            </div>
+            <ul>
+              <li>One Microsoft Entra tenant</li>
+              <li>Privileged-role inventory (permanent vs. eligible)</li>
+              <li>Assignment and ownership reconciliation</li>
+              <li>Risk-ranked findings &amp; evidence register</li>
+              <li>Actionable remediation recommendations</li>
+            </ul>
+          </div>
+          <div>
+            <div class="structure">Commercial: Fixed-scope assessment</div>
+            <div class="proof-box">
+              Hands-on proof: <a href="https://github.com/Chris-Armata/iam-access-risk-portfolio/tree/main/shared" target="_blank" rel="noopener">export-entra-role-assignments.ps1</a> &amp; <a href="https://github.com/Chris-Armata/iam-access-risk-portfolio/blob/main/out/executive-summary.md" target="_blank" rel="noopener">Case 1–4 Findings</a>
+            </div>
+          </div>
+        </article>
 
-    <div class="card">
-      <h2 style="margin-top:0;">Case Study Rollup (11–25 Employee Orgs)</h2>
+        <!-- Offer B -->
+        <article class="card">
+          <div>
+            <div class="tag">Offer B &middot; Partner Engagement</div>
+            <h3>MSP Delegated Access Assurance</h3>
+            <div class="meta">
+              <strong>Buyer:</strong> MSP owner, Microsoft practice lead, Cloud Director, or MSSP delivery manager<br />
+              <strong>Problem:</strong> Needs extra capacity to validate delegated admin access across client tenants.
+            </div>
+            <ul>
+              <li>Agreed number of customer tenants</li>
+              <li>GDAP relationship inventory</li>
+              <li>Delegated-role analysis</li>
+              <li>Technician &amp; security-group accountability</li>
+              <li>Tenant-level findings &amp; consolidated report</li>
+            </ul>
+          </div>
+          <div>
+            <div class="structure">Commercial: Per-tenant or subcontracted project</div>
+            <div class="proof-box">
+              Hands-on proof: <a href="https://github.com/Chris-Armata/iam-access-risk-portfolio/blob/main/out/executive-summary.md" target="_blank" rel="noopener">Case 1 – MSP/MSSP Delegated Access (5 findings)</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Offer C -->
+        <article class="card">
+          <div>
+            <div class="tag">Offer C &middot; Recurring Engagement</div>
+            <h3>Entra Access Assurance Programme</h3>
+            <div class="meta">
+              <strong>Buyer:</strong> MSP/MSSP managing ongoing Microsoft environments<br />
+              <strong>Problem:</strong> Wants repeatable identity-access validation instead of one-off reviews.
+            </div>
+            <ul>
+              <li>Scheduled privileged-access reviews</li>
+              <li>Changes and exceptions tracking</li>
+              <li>New customer onboarding checks</li>
+              <li>Remediation follow-up &amp; closure evidence</li>
+              <li>Periodic management reporting</li>
+            </ul>
+          </div>
+          <div>
+            <div class="structure">Commercial: Monthly or quarterly engagement</div>
+            <div class="proof-box">
+              Hands-on proof: <a href="https://github.com/Chris-Armata/iam-access-risk-portfolio/tree/main/shared" target="_blank" rel="noopener">run-risk-assessment.ps1</a> repeatable runner
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="evidence">
+      <h2>Live Automation &amp; Portfolio Case Studies</h2>
+      <p class="section-sub">Generated with PowerShell 5.1 &amp; Microsoft Graph SDK (read-only export workflow).</p>
       <table>
         <thead>
-          <tr><th>Case Study</th><th>Core Risk Problem</th><th>Findings</th><th>Key Artifacts</th></tr>
+          <tr>
+            <th>Artifact / Case Study</th>
+            <th>Offer Alignment</th>
+            <th>Key Findings Demonstrated</th>
+            <th>Output File</th>
+          </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>01. MSP / MSSP</strong></td>
-            <td>Delegated admin sprawl, offboarded contractors with standing Global Admin</td>
-            <td>5 (2 Crit, 2 High, 1 Med)</td>
-            <td><a href="https://github.com/Chris-Armata/iam-access-risk-portfolio/tree/main/01-msp-mssp-delegated-access">View Case</a></td>
+            <td><strong>Case 1 – MSP/MSSP Delegated Access</strong></td>
+            <td>Offer B / Offer A</td>
+            <td>5 total (2 Critical, 2 High, 1 Medium)</td>
+            <td><code>out/msp-case1-findings.csv</code></td>
           </tr>
           <tr>
-            <td><strong>02. B2B SaaS</strong></td>
-            <td>Privilege drift (Approved vs. Actual) &amp; orphaned service accounts</td>
-            <td>4 (4 Crit)</td>
-            <td><a href="https://github.com/Chris-Armata/iam-access-risk-portfolio/tree/main/02-b2b-saas-entitlement-diff">View Case</a></td>
+            <td><strong>Case 2 – B2B SaaS Entitlement Diff</strong></td>
+            <td>Offer A / Offer C</td>
+            <td>4 total (4 Critical)</td>
+            <td><code>out/saas-case2-findings.csv</code></td>
           </tr>
           <tr>
-            <td><strong>03. Healthcare Tech</strong></td>
-            <td>JML drift: leavers &amp; movers retaining PHI access, overdue reviews</td>
-            <td>4 (2 Crit, 2 High)</td>
-            <td><a href="https://github.com/Chris-Armata/iam-access-risk-portfolio/tree/main/03-healthtech-jml-assurance">View Case</a></td>
+            <td><strong>Case 3 – Healthtech JML Assurance</strong></td>
+            <td>Offer C</td>
+            <td>4 total (2 Critical, 2 High)</td>
+            <td><code>out/healthtech-case3-findings.csv</code></td>
           </tr>
           <tr>
-            <td><strong>04. Fintech (PayBridge)</strong></td>
-            <td>SoD toxic combos (Vendor_Create + Payment_Approve; Code_Commit + Prod_Deploy)</td>
-            <td>2 (2 Crit)</td>
-            <td><a href="https://github.com/Chris-Armata/iam-access-risk-portfolio/tree/main/04-fintech-paybridge-sod">View Case</a></td>
+            <td><strong>Case 4 – Fintech SoD Conflicts</strong></td>
+            <td>Offer A / Offer C</td>
+            <td>2 total (2 Critical)</td>
+            <td><code>out/fintech-case4-findings.csv</code></td>
+          </tr>
+          <tr>
+            <td><strong>Shared PowerShell Toolkit</strong></td>
+            <td>All Offers</td>
+            <td><code>export-entra-role-assignments.ps1</code>, <code>reconcile-entra-with-hr.ps1</code>, <code>run-risk-assessment.ps1</code></td>
+            <td><code>shared/</code></td>
           </tr>
         </tbody>
       </table>
+    </section>
+
+    <div class="notice">
+      <strong>Scope, Licensing &amp; Demonstration Notice:</strong>
+      All case studies above are <strong>simulated portfolio demonstrations</strong> built to verify repeatable methodology and automation—not live client engagements.
+      In real engagements, work is performed strictly under written authorization using client-approved exports or appropriately scoped read-only access.
+      PIM and advanced access-review checks depend on tenant licensing (Entra ID P2 / Governance); findings anchor to NIST SP 800-53 as risk references, not compliance attestations.
     </div>
 
-    <div class="card" style="margin-top:1rem;">
-      <h2 style="margin-top:0;">Reusable PowerShell Toolkit (<code>shared/</code>)</h2>
-      <p>
-        <span class="badge">export-entra-role-assignments.ps1</span> Read-only Microsoft Graph Entra ID role export (least-privilege scopes).<br/>
-        <span class="badge">reconcile-entra-with-hr.ps1</span> Joins Entra role exports with HR lifecycle rosters to flag orphaned/offboarded admins.<br/>
-        <span class="badge">run-risk-assessment.ps1</span> Master runner generating <code>out/executive-summary.md</code>.
-      </p>
-      <p><a href="https://github.com/Chris-Armata/iam-access-risk-portfolio">Browse Full GitHub Repository &rarr;</a></p>
-    </div>
-
-    <p class="muted" style="font-size:0.85rem; margin-top:2rem;">
-      <strong>Evidence Transparency:</strong> Case datasets are synthetic (demonstrating analytical reasoning and working PowerShell automation). NIST SP 800-53 controls (AC-2, AC-5, AC-6, IA-2) are used as risk anchors, not a compliance attestation.
-    </p>
+    <footer>
+      <span>Chris Armata &middot; Microsoft Entra Identity Security &amp; Assurance</span>
+      <span><a href="https://github.com/Chris-Armata/iam-access-risk-portfolio" target="_blank" rel="noopener">github.com/Chris-Armata/iam-access-risk-portfolio</a></span>
+    </footer>
   </div>
 </body>
 </html>
