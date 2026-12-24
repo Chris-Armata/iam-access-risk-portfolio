@@ -15,3 +15,7 @@ An evidence-driven portfolio demonstrating **Identity Access Risk Analysis** (in
 | `02-b2b-saas-entitlement-diff/` | **Cloud-Native B2B SaaS** | Internal vs. support role matrix, stale API/service access | IAM role CSV, Excel/SQL diff |
 | `03-healthtech-jml-assurance/` | **Healthcare Tech** | Joiner-mover-leaver drift, clinical/portal RBAC certification | Role-permission matrix, NIST/ISO mapping |
 | `04-fintech-paybridge-sod/` | **Fintech Infrastructure** | SoD conflicts (`Vendor_Create` vs. `Payment_Approve`), Entra CA/PIM | SoD matrix, JIT/CA control design |
+
+## Technical Assurance Standards
+- **Severity Methodology, Remediation Boundaries & Microsoft Graph Permissions:** See [docs/TECHNICAL-ASSURANCE-STANDARDS.md](docs/TECHNICAL-ASSURANCE-STANDARDS.md).
+
